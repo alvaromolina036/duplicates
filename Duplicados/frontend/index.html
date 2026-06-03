@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscador de Archivos Duplicados</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <header>
+        <p class="eyebrow">Duplicados</p>
+        <h1>Buscador de archivos duplicados</h1>
+    </header>
+
+    <main>
+        <section class="toolbar">
+            <div>
+                <h2>Analisis de carpeta</h2>
+                <p id="statusText">Introduce una ruta y pulsa Buscar para analizarla.</p>
+                <input id="ruta" type="text" placeholder="Ejemplo: C:\Users\alvar\Downloads">
+            </div>
+            <button id="buscarBtn">Buscar</button>
+        </section>
+
+        <section class="summary" aria-label="Resumen del analisis">
+            <article>
+                <span>Archivos revisados</span>
+                <strong id="totalFiles">0</strong>
+            </article>
+            <article>
+                <span>Grupos duplicados</span>
+                <strong id="duplicateGroups">0</strong>
+            </article>
+            <article>
+                <span>Archivos duplicados</span>
+                <strong id="duplicateFiles">0</strong>
+            </article>
+            <article>
+                <span>Espacio recuperable</span>
+                <strong id="wastedBytes">0 B</strong>
+            </article>
+        </section>
+
+        <section class="results-panel">
+            <div class="section-heading">
+                <h2>Archivos duplicados</h2>
+                <span id="groupCount">Sin resultados</span>
+            </div>
+            <ul id="listaDuplicados"></ul>
+        </section>
+
+        <section class="chart-panel">
+            <div class="section-heading">
+                <h2>Distribucion</h2>
+            </div>
+            <canvas id="pieChart"></canvas>
+        </section>
+    </main>
+
+    <footer>
+        <p>Detector local de duplicados</p>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
